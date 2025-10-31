@@ -67,17 +67,17 @@ normalized_fluid = Aquarium.normalize(fluid)
 ## simulate
 ##############################
 
-uk, pk = initialize(normalized_fluid)
-t_hist, u_hist, p_hist = simulate(normalized_fluid, uk, pk; λ=1e-6, tol=1e-6, tf=tf,
-    iter_refine=false, verbose=false)
+# uk, pk = initialize(normalized_fluid)
+# t_hist, u_hist, p_hist = simulate(normalized_fluid, uk, pk; λ=1e-6, tol=1e-6, tf=tf,
+#     iter_refine=false, verbose=false)
 
-##############################
-## save data
-##############################
+# ##############################
+# ## save data
+# ##############################
 
-mkdir(joinpath(DATADIR, "lid_cavity"))
-save_file = joinpath(DATADIR, "lid_cavity", "lid_cavity_0to1_sec.jld2")
-jldsave(save_file; normalized_fluid, ref_L, ref_u, t_hist, u_hist, p_hist)
+# mkdir(joinpath(DATADIR, "lid_cavity"))
+# save_file = joinpath(DATADIR, "lid_cavity", "lid_cavity_0to1_sec.jld2")
+# jldsave(save_file; normalized_fluid, ref_L, ref_u, t_hist, u_hist, p_hist)
 
 ##############################
 ## load data

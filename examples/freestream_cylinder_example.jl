@@ -45,7 +45,8 @@ resolution=(2000, 800)
 
 # time step
 dt = 0.001
-tf = 2.5
+# tf = 2.5
+tf = 0.1
 
 # fluid properties
 ρ = 1.0 # kg/m^3
@@ -115,7 +116,7 @@ x = Aquarium.normalize(boundary, SA[cm_x, cm_y, 0., 0., 0., 0.], ref_L, ref_u)
 
 uk, pk, fk_b = initialize(normalized_fluid, normalized_boundary)
 t_hist, x_hist, u_hist, p_hist, f_b_hist = simulate(normalized_fluid, normalized_boundary, uk, pk, fk_b, [x];
-     λ1=1e-6, tol=1e-6, tf=tf, alg=:pardiso, verbose=true)
+     λ1=1e-6, tol=1e-6, tf=tf, alg=:qr, verbose=true)
 
 ##############################
 ## save data
@@ -164,26 +165,26 @@ CD_steady_state = minimum(CD[end])
 
 # Re = 100
 
-CD_upper = maximum(CD[end-50:end])
-CD_lower = minimum(CD[end-50:end])
-CD_avg = (CD_upper + CD_lower)/2
+# CD_upper = maximum(CD[end-50:end])
+# CD_lower = minimum(CD[end-50:end])
+# CD_avg = (CD_upper + CD_lower)/2
 
-CL_upper = maximum(CL[end-50:end])
-CL_lower = minimum(CL[end-50:end])
-CL_avg = (CL_upper + CL_lower)/2
+# CL_upper = maximum(CL[end-50:end])
+# CL_lower = minimum(CL[end-50:end])
+# CL_avg = (CL_upper + CL_lower)/2
 
-T_analysis = t_hist[end-50:end];
-t1 = T_analysis[end-25:end][CL[end-25:end] .== maximum(CL[end-25:end])][1];
-t2 = T_analysis[end-50:end-25][CL[end-50:end-25] .== maximum(CL[end-50:end-25])][1];
+# T_analysis = t_hist[end-50:end];
+# t1 = T_analysis[end-25:end][CL[end-25:end] .== maximum(CL[end-25:end])][1];
+# t2 = T_analysis[end-50:end-25][CL[end-50:end-25] .== maximum(CL[end-50:end-25])][1];
 
-St = 1/(t1-t2)*ref_L/ref_u
+# St = 1/(t1-t2)*ref_L/ref_u
 
 ##############################
 ## plot forces
 ##############################
 
-t_start = 0.5
-t_end = 1.5
+t_start = 0.05
+t_end = 0.08
 
 t_hist_plot = t_hist[t_hist .>= t_start]
 CD_hist_plot = CD[t_hist .>= t_start]

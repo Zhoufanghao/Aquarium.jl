@@ -6,7 +6,7 @@ Functions for simulating FSI dynamics with predefined boundary motion
 function simulate(model::FSIModel, boundary::ImmersedBoundary,
     u0::AbstractVector, p0::AbstractVector, f0_b::AbstractVector,
     x_rollout::VecOrMat{<:AbstractVector}; t0=0.0, tf=5.0, max_iter=10,
-    λ1=1e-6, λ2=0.0, tol=1e-6, iter_refine=false, alg=:pardiso,
+    λ1=1e-6, λ2=0.0, tol=1e-6, iter_refine=false, alg=:qr,
     verbose=false)
     
     # build time history vectors
@@ -83,7 +83,7 @@ function simulate!(model::FSIModel, boundary::ImmersedBoundary,
     un::AbstractVector, pn::AbstractVector, fn_b::AbstractVector,
     u0::AbstractVector, p0::AbstractVector, f0_b::AbstractVector,
     x_rollout::VecOrMat{<:AbstractVector}; t0=0.0, tf=5.0, max_iter=10,
-    λ1=1e-6, λ2=0.0, tol=1e-6, iter_refine=false, alg=:pardiso, verbose=false)
+    λ1=1e-6, λ2=0.0, tol=1e-6, iter_refine=false, alg=:qr, verbose=false)
 
     uk = deepcopy(u0)
     pk = deepcopy(p0)

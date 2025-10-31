@@ -205,7 +205,7 @@ end
 
 function simulate(model::CFDModel, U::AbstractVector, p::AbstractVector;
     t=0.0, tf=5.0, max_iter=10, λ=1e-6, tol=1e-6, iter_refine=false,
-    alg=:pardiso, verbose=false)
+    alg=:qr, verbose=false)
 
     Uk = deepcopy(U)
     pk = deepcopy(p)
@@ -262,7 +262,7 @@ end
 
 function simulate!(model::CFDModel, Un::AbstractVector, pn::AbstractVector,
     U::AbstractVector, p::AbstractVector; t=0.0, tf=5.0, max_iter=10, λ=1e-6,
-    tol=1e-6, iter_refine=false, alg=:pardiso, verbose=false)
+    tol=1e-6, iter_refine=false, alg=:qr, verbose=false)
 
     Uk = deepcopy(U)
     pk = deepcopy(p)

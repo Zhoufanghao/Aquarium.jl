@@ -142,13 +142,17 @@ function animate_velocityfield(model::FSIModel, boundary::ImmersedBoundary,
 
         knot_point[] = i
 
-        if length(boundary_plot) > 1
-            for subplot in boundary_plot
-                delete!(ax, subplot)
-            end
-        else
+        # if length(boundary_plot) > 1
+        #     for subplot in boundary_plot
+        #         delete!(ax, subplot)
+        #     end
+        # else
+        #     delete!(ax, boundary_plot)
+        # end
+        if !isnothing(boundary_plot)
             delete!(ax, boundary_plot)
         end
+
         boundary_plot = plot_boundary!(boundary, x_rollout[i]; color=obj_color, kwargs...)
 
         if display_live
@@ -265,13 +269,17 @@ function animate_vorticity(model::FSIModel, boundary::ImmersedBoundary,
 
         knot_point[] = i
 
-        if length(boundary_plot) > 1
-            for subplot in boundary_plot
-                delete!(ax, subplot)
-            end
-        else
+        # if length(boundary_plot) > 1
+        #     for subplot in boundary_plot
+        #         delete!(ax, subplot)
+        #     end
+        # else
+        #     delete!(ax, boundary_plot)
+        # end
+        if !isnothing(boundary_plot)
             delete!(ax, boundary_plot)
         end
+
         boundary_plot = plot_boundary!(boundary, x_rollout[i]; color=obj_color, kwargs...)
 
         if display_live
@@ -447,7 +455,7 @@ function animate_streamlines(model::FSIModel, boundary::ImmersedBoundary,
     )
     fig = Figure(resolution = resolution)
     ax = Axis(fig[1,1], xlabel = "x", ylabel = "y")
-    streamplot!(ax, uvn, x_u, y_u, color=:blue,
+    streamplot!(ax, uvn, x_u, y_u, 
         arrow_size=0.02, gridsize=(density, density, density),
         colormap=colormap, linewidth=linewidth
     )
@@ -472,13 +480,17 @@ function animate_streamlines(model::FSIModel, boundary::ImmersedBoundary,
         
         knot_point[] = i
 
-        if length(boundary_plot) > 1
-            for subplot in boundary_plot
-                delete!(ax, subplot)
-            end
-        else
+        # if length(boundary_plot) > 1
+        #     for subplot in boundary_plot
+        #         delete!(ax, subplot)
+        #     end
+        # else
+        #     delete!(ax, boundary_plot)
+        # end
+        if !isnothing(boundary_plot)
             delete!(ax, boundary_plot)
         end
+
         boundary_plot = plot_boundary!(boundary, x_rollout[i]; color=obj_color, kwargs...)
 
         if display_live
@@ -545,7 +557,7 @@ function animate_streamlines(model::CFDModel, t_hist::AbstractVector,
     )
     fig = Figure(resolution = resolution)
     ax = Axis(fig[1,1], xlabel = "x", ylabel = "y")
-    streamplot!(ax, uvn, x_u, y_u, color=:blue,
+    streamplot!(ax, uvn, x_u, y_u,
         arrow_size=0.02, gridsize=(density, density, density),
         colormap=colormap, linewidth=linewidth
     )
@@ -847,7 +859,7 @@ function plot_streamlines(model::FSIModel, boundary::ImmersedBoundary,
     u_int(uv) = u_interpolate(uv, [x_u, y_u])
 
     ## Declare a Makie Observable for storing velocity arrays
-    uvn=Observable([u_grid, v_grid])
+    # uvn=Observable([u_grid, v_grid])
 
     # plot streamlines
     set_theme!(font = "Times New Roman", fontsize=fontsize, Axis = (
@@ -857,9 +869,10 @@ function plot_streamlines(model::FSIModel, boundary::ImmersedBoundary,
     ))
     fig = Figure(resolution = resolution)
     ax = Axis(fig[1,1], xlabel = "x", ylabel = "y")
-    streamplot!(ax, lift(a -> u_int(to_value(a)),uvn),
-        x_u, y_u, color=:blue, arrow_size=0.02,
+    streamplot!(ax, u_int((u_grid, v_grid)),
+        x_u, y_u, arrow_size=0.02,
         gridsize=(density, density, density),
+        # color=:blue,
         colormap=colormap, linewidth=linewidth
     )
 
@@ -893,7 +906,7 @@ function plot_streamlines(model::CFDModel, u::AbstractVector;
     u_int(uv) = u_interpolate(uv, [x_u, y_u])
 
     ## Declare a Makie Observable for storing velocity arrays
-    uvn=Observable([u_grid, v_grid])
+    # uvn=Observable([u_grid, v_grid])
 
     # plot streamlines
     set_theme!(font = "Times New Roman", fontsize=fontsize, Axis = (
@@ -903,9 +916,10 @@ function plot_streamlines(model::CFDModel, u::AbstractVector;
     ))
     fig = Figure(resolution = resolution)
     ax = Axis(fig[1,1], xlabel = "x", ylabel = "y")
-    streamplot!(ax, lift(a -> u_int(to_value(a)),uvn),
-        x_u, y_u, color=:blue, arrow_size=0.02,
+    streamplot!(ax, u_int((u_grid, v_grid)),
+        x_u, y_u, arrow_size=0.02,
         gridsize=(density, density, density),
+        # color=:blue,
         colormap=colormap, linewidth=linewidth
     )
 
@@ -919,11 +933,15 @@ end
 
 function u_interpolate(uv, xs)
     
-    f_u=scale(interpolate(uv[1]',BSpline(Quadratic(Reflect(OnCell())))), xs[1], xs[2])
-    f_v=scale(interpolate(uv[2]',BSpline(Quadratic(Reflect(OnCell())))), xs[1], xs[2])
+    u_grid, v_grid = uv
+    x_coords, y_coords = xs
+    
+    # 创建插值函数
+    itp_u = interpolate((x_coords, y_coords), u_grid, Gridded(Linear()))
+    itp_v = interpolate((x_coords, y_coords), v_grid, Gridded(Linear()))
 
     function velocity(x,y)
-        Point2f0(f_u(x,y),f_v(x,y))
+        Point2f(itp_u(x,y),itp_v(x,y))
     end
 
     return velocity
