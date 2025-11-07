@@ -38,6 +38,8 @@ using CairoMakie
 using GeometryBasics
 using Colors
 
+using SharedArrays
+
 include("FVM_CDS_2D.jl")
 include("CFD.jl")
 include("ImmersedBoundary.jl")

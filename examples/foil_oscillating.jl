@@ -141,7 +141,7 @@ t_hist, x_hist, u_hist, p_hist, f_b_hist = simulate(normalized_fluid, normalized
 ##############################
 
 save_file = joinpath(DATADIR, "oscillating_diamondfoil_$Re"*"Re_$α"*"Hz_$A"*"m_$Bd"*"deg_$ϕd_pitch"*"phase.jld2")
-jldsave(save_file; normalized_fluid, normalized_boundary, ref_L, ref_u, t_hist, x_hist, u_hist, p_hist, f_b_hist, df_bdθ_hist)
+jldsave(save_file; normalized_fluid, normalized_boundary, ref_L, ref_u, t_hist, x_hist, u_hist, p_hist, f_b_hist)
 
 ##############################
 ## load data
@@ -153,7 +153,6 @@ x_hist = data["x_hist"]
 u_hist = data["u_hist"]
 p_hist = data["p_hist"]
 f_b_hist = data["f_b_hist"]
-df_bdθ_hist = data["df_bdθ_hist"]
 x = x_hist[end]
 uk = u_hist[end]
 

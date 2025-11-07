@@ -43,8 +43,8 @@ resolution=(2000, 800)
 
 # time step
 dt = 0.001
-# tf = 2.5
-tf = 0.1
+tf = 2.5
+# tf = 0.1
 
 # fluid properties
 ρ = 1.0 # kg/m^3
@@ -58,8 +58,8 @@ ne_x = 500
 ne_y = 500
 
 # boundary conditions
-u_∞ = 20.0
-# u_∞ = 50.0 # <- uncomment to simulate vortex shedding
+# u_∞ = 20.0
+u_∞ = 50.0 # <- uncomment to simulate vortex shedding
 
 u_west_bc = SA[u_∞, 0.0]
 u_east_bc = SA[u_∞, 0.0]
@@ -133,6 +133,14 @@ x_hist = data["x_hist"]
 u_hist = data["u_hist"]
 p_hist = data["p_hist"]
 f_b_hist = data["f_b_hist"]
+
+sample_length = round(Int,length(t_hist) * 0.45)
+t_hist = t_hist[1:sample_length]
+x_hist = x_hist[1:sample_length]
+u_hist = u_hist[1:sample_length]
+p_hist = p_hist[1:sample_length]
+f_b_hist = f_b_hist[1:sample_length]
+
 x = x_hist[end]
 uk = u_hist[end]
 

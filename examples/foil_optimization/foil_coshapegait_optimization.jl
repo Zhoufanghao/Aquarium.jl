@@ -16,6 +16,7 @@ using Interpolations
 using LBFGSB
 using Rotations
 using BenchmarkTools
+using SharedArrays
 
 const DATADIR = expanduser(joinpath("~/Aquarium", "data"))
 const VISDIR = expanduser(joinpath("~/Aquarium", "visualization"))
